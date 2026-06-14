@@ -7,27 +7,13 @@ import java.util.ArrayList;
 public class Main{
     public static void main(String[] args){
 
-        ArrayList<CuentaBancaria> cuentasBancarias = new ArrayList<>();
-
-        cuentasBancarias.add(new CuentaBancaria("Vicente Aburto", 470000));
-        cuentasBancarias.add(new CuentaBancaria("Alex Muñoz", 272000));
-        cuentasBancarias.add(new CuentaBancaria("Fernanda Gomez", 475000));
-
-        Banco banco1 = new Banco(cuentasBancarias);
-
-        CuentaBancaria cuenta = banco1.buscarCuentaPorTitular("Alex Muñoz");
-
-        if(cuenta != null){
-            System.out.println("Saldo: " + cuenta.getSaldo());
-        }else{
-            System.out.println("Cuenta no encontrada");
-        }
-
         try{
-            FileWriter escritor = new FileWriter("mascotas.txt");
-            escritor.write("Firulais\n");
-            escritor.write("Michi\n");
-            escritor.write("Rocky\n");
+            FileWriter escritor = new FileWriter("edades.txt");
+            escritor.write("25\n");
+            escritor.write("18\n");
+            escritor.write("32\n");
+            escritor.write("40\n");
+            escritor.write("19\n");
 
             escritor.close();
 
@@ -35,47 +21,28 @@ public class Main{
             System.out.println(e.getMessage());
         }
 
-        try{
-            FileWriter escritor = new FileWriter("numeros.txt");
-
-            for (int i = 10; i <= 50 ; i+=10) {
-                escritor.write(String.valueOf(i) + "\n");
-            }
-
-            escritor.close();
-
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-
-        int acumulador;
+        int acumulador = 0;
 
         try{
-            FileReader lector = new FileReader("numeros.txt");
+            FileReader lector = new FileReader("edades.txt");
             BufferedReader buffer = new BufferedReader(lector);
 
             String linea = buffer.readLine();
 
-            acumulador = Integer.valueOf(linea);
-
             while(linea != null){
-                System.out.println("Número leído: " + linea);
+                System.out.println("Edad: " + linea);
 
                 acumulador += Integer.valueOf(linea);
 
                 linea = buffer.readLine();
             }
 
-            System.out.println(acumulador);
+            buffer.close();
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
 
-
-
-
-
-
+        System.out.println(acumulador);
     }
 }
